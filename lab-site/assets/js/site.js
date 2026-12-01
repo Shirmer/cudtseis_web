@@ -30,6 +30,21 @@
     closeGroups();
     setGroup(group, open);
   }));
+
+  // 桌面端：鼠标悬停自动展开下拉菜单
+  if (window.matchMedia('(hover: hover) and (min-width: 761px)').matches) {
+    let hoverTimer;
+    groups.forEach(group => {
+      group.addEventListener('mouseenter', () => {
+        window.clearTimeout(hoverTimer);
+        closeGroups();
+        setGroup(group, true);
+      });
+      group.addEventListener('mouseleave', () => {
+        hoverTimer = window.setTimeout(() => setGroup(group, false), 120);
+      });
+    });
+  }
   nav?.addEventListener('click', event => {
     const link = event.target.closest('a');
     if (!link) return;
@@ -94,5 +109,44 @@
           : '请选中或长按上方公众号名称，复制后在微信中搜索。';
       }
     });
+  });
+
+  // 滚动进入视口时淡入（渐进增强：无 JS 时内容照常显示）
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealTargets = document.querySelectorAll(
+    'main .news-item, main .archive-entry, main .person, main .platform-entry, main .research-item, ' +
+    'main .science-series-mini, main .science-faq, main .about-grid, main .contact-grid, ' +
+    'main .article-body > p, main .article-figure, main .article-reference, main .article-about'
+  );
+  if (!reduceMotion && 'IntersectionObserver' in window && revealTargets.length) {
+    const viewportHeight = window.innerHeight || 800;
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+    revealTargets.forEach((element, index) => {
+      if (element.getBoundingClientRect().top > viewportHeight * 0.92) {
+        element.classList.add('reveal');
+        element.style.transitionDelay = (index % 3) * 60 + 'ms';
+        observer.observe(element);
+      }
+    });
+  }
+
+  // 悬浮「返回顶部」按钮
+  const toTop = document.createElement('button');
+  toTop.type = 'button';
+  toTop.className = 'to-top';
+  toTop.setAttribute('aria-label', '返回顶部');
+  toTop.innerHTML = '<span aria-hidden="true">↑</span>';
+  document.body.appendChild(toTop);
+  const syncToTop = () => toTop.classList.toggle('is-visible', window.scrollY > 600);
+  window.addEventListener('scroll', syncToTop, { passive: true });
+  syncToTop();
+  toTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   });
 })();

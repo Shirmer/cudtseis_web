@@ -14,8 +14,9 @@
 .nav-group-heading:has(a[aria-current]),.nav-group-heading:hover{background:#003f7c}
 .nav-group-toggle{display:none;align-items:center;justify-content:center;width:30px;background:transparent;border:0;color:#fff;cursor:pointer}
 .js .nav-group-toggle{display:inline-flex}
-.nav-group-toggle span{font-size:19px;line-height:1;transform:translateY(-2px)}
-.nav-group-toggle[aria-expanded="true"] span{transform:rotate(180deg)}
+.nav-group-toggle .chev{position:relative;display:block;width:14px;height:14px}
+.nav-group-toggle .chev::before{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translate(-50%,-70%) rotate(45deg);transition:transform .18s ease}
+.nav-group-toggle[aria-expanded="true"] .chev::before{transform:translate(-50%,-30%) rotate(225deg)}
 .nav-group-toggle:focus-visible,.nav-group-heading>a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 .home-header .nav-submenu{position:absolute;right:0;top:100%;z-index:40;min-width:200px;display:grid;padding:8px;background:#fff;border:1px solid #d8e3ee;box-shadow:0 6px 16px #12395614}
 .home-header .nav-submenu[hidden]{display:none}
@@ -24,6 +25,7 @@
 .header-utility a[aria-current]{text-decoration:underline;text-underline-offset:4px}
 .home-header .wechat-entry{display:flex;align-items:center;gap:8px;margin:0 auto 0 0;color:#00549d;font-size:12px}
 .home-header .wechat-entry img{display:block;width:84px;height:84px}
+.home-header .wechat-entry figcaption{white-space:nowrap}
 .footer-inner strong{font-size:13px}
 .footer-inner p,.footer-inner>a{font-size:12px}
 @media(min-width:761px) and (max-width:1050px){

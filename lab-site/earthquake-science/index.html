@@ -11,11 +11,38 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="/assets/img/field-observation.webp">
   <link rel="icon" type="image/png" href="/assets/img/seislab-favicon.png">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261201-wechat-qr">
-  <link rel="stylesheet" href="/assets/css/news.css?v=20261201-wechat-qr">
-  <link rel="stylesheet" href="/assets/css/sections.css?v=20261201-wechat-qr">
-  <link rel="stylesheet" href="/assets/css/navigation.css?v=20261201-wechat-qr">
-  <script src="/assets/js/site.js?v=20261201-wechat-qr" defer></script>
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261201-merge">
+  <link rel="stylesheet" href="/assets/css/news.css?v=20261128-navigation">
+  <link rel="stylesheet" href="/assets/css/sections.css?v=20261201-merge">
+  <link rel="stylesheet" href="/assets/css/navigation.css?v=20261201-merge">
+  <script src="/assets/js/site.js?v=20261201-merge" defer></script>
+  <style>
+    /* 地震科普页：系列卡片 + 问答卡片 */
+    .archive-shell .mini-label{font-size:12px;color:#647f97;margin:0 0 10px}
+    .series-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+    .series-card{border:1px solid #dbe7f2;border-radius:6px;overflow:hidden;background:#fff}
+    .series-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;background:linear-gradient(90deg,#e9f2fb,#f8fbff);border-bottom:1px solid #e3eef8}
+    .series-card-head strong{font-size:16px;font-weight:600;color:#15588f}
+    .series-card-head strong a:hover{color:#00549d;text-decoration:underline;text-underline-offset:3px}
+    .series-card-head em{font-style:normal;font-size:11px;color:#4f7ba3;background:#fff;border:1px solid #d5e3f0;border-radius:10px;padding:2px 9px;white-space:nowrap}
+    .series-chips{display:flex;flex-wrap:wrap;gap:10px;padding:16px}
+    .series-chips a{flex:1 1 calc(50% - 5px);display:block;padding:10px 8px;border-radius:4px;background:#f4f8fc;border:1px solid transparent;font-size:13.5px;line-height:1.5;color:#315b80;text-align:center}
+    .series-chips a:hover{background:#e8f2fb;border-color:#cfe1f2;color:#00549d}
+    .series-chips a:last-child:nth-child(odd){flex-basis:100%}
+    .series-chips .mark{color:#2f7fb8;font-size:10px;margin-right:5px}
+    .science-faq{margin-top:0;border:1px solid #dbe7f2;border-radius:6px;padding:2px 16px;background:#fbfdff}
+    .science-faq details{border-bottom:1px solid #e9f1f7}
+    .science-faq details:last-child{border-bottom:0}
+    .science-faq summary{font-size:14px;padding:14px 0;color:#315b80;list-style:none;display:flex;align-items:baseline;gap:8px}
+    .science-faq summary::-webkit-details-marker{display:none}
+    .science-faq summary::before{content:"Q";flex:none;font-size:10px;font-weight:700;color:#fff;background:#7fa9c9;border-radius:3px;padding:1px 5px}
+    .science-faq details p{font-size:14px;line-height:1.95;color:#526579;padding:0 0 14px}
+    .science-note{font-size:12px;line-height:1.9;color:#8a99a8;margin-top:18px}
+    @media(max-width:760px){
+      .series-grid{grid-template-columns:1fr;gap:16px}
+      .series-chips a{flex-basis:100%}
+    }
+  </style>
 </head>
 <body data-page="section" data-nav-section="science" data-category="earthquake-science">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -27,7 +54,7 @@
       <span class="brand-copy"><strong>成都理工大学地震研究中心</strong><span>Earthquake Research Center</span></span>
     </a>
     <figure class="wechat-entry">
-      <img src="/assets/img/panda-wechat-qr.png" width="132" height="132" alt="熊猫震话微信公众号二维码">
+      <img src="/assets/img/panda-wechat-qr.png" width="84" height="84" alt="熊猫震话微信公众号二维码">
       <figcaption>微信扫码关注「熊猫震话」</figcaption>
     </figure>
     <div class="header-utility"><span>成都理工大学 · 地球物理学院</span><a href="/#contact" data-section="contact">联系与交流 <span aria-hidden="true">↗</span></a></div>
@@ -40,7 +67,7 @@
       <div class="nav-group" data-nav-group>
         <div class="nav-group-heading">
           <a href="/#research" data-section="research">科学研究</a>
-          <button type="button" class="nav-group-toggle" data-nav-toggle data-label="科学研究" aria-label="展开科学研究" aria-expanded="false" aria-controls="research-menu"><span aria-hidden="true">⌄</span></button>
+          <button type="button" class="nav-group-toggle" data-nav-toggle data-label="科学研究" aria-label="展开科学研究" aria-expanded="false" aria-controls="research-menu"><span class="chev" aria-hidden="true"></span></button>
         </div>
         <div class="nav-submenu" id="research-menu" hidden>
           <a href="/#research">研究方向</a>
@@ -53,7 +80,7 @@
       <div class="nav-group" data-nav-group>
         <div class="nav-group-heading">
           <a href="/education/" data-section="education">人才培养</a>
-          <button type="button" class="nav-group-toggle" data-nav-toggle data-label="人才培养" aria-label="展开人才培养" aria-expanded="false" aria-controls="education-menu"><span aria-hidden="true">⌄</span></button>
+          <button type="button" class="nav-group-toggle" data-nav-toggle data-label="人才培养" aria-label="展开人才培养" aria-expanded="false" aria-controls="education-menu"><span class="chev" aria-hidden="true"></span></button>
         </div>
         <div class="nav-submenu" id="education-menu" hidden>
           <a href="https://mooc2-ans.chaoxing.com/mooc2-ans/mycourse/tch?courseid=81984413&amp;clazzid=151864748&amp;cpi=8881610&amp;enc=3dd4e545d3e6f9f4af30ec97f157b3d9&amp;t=1795328835561&amp;pageHeader=-1&amp;v=2&amp;hideHead=0&amp;perspectiveType=" target="_blank" rel="noopener noreferrer">一流课程</a>
@@ -63,7 +90,7 @@
       <div class="nav-group" data-nav-group>
         <div class="nav-group-heading">
           <a href="/science/" data-section="science" aria-current="page">科学传播</a>
-          <button type="button" class="nav-group-toggle" data-nav-toggle data-label="科学传播" aria-label="展开科学传播" aria-expanded="false" aria-controls="science-menu"><span aria-hidden="true">⌄</span></button>
+          <button type="button" class="nav-group-toggle" data-nav-toggle data-label="科学传播" aria-label="展开科学传播" aria-expanded="false" aria-controls="science-menu"><span class="chev" aria-hidden="true"></span></button>
         </div>
         <div class="nav-submenu" id="science-menu" hidden>
           <a href="/lab-news/">学术交流</a>
@@ -73,7 +100,7 @@
       <div class="nav-group" data-nav-group>
         <div class="nav-group-heading">
           <a href="/news/" data-section="news">新闻资讯</a>
-          <button type="button" class="nav-group-toggle" data-nav-toggle data-label="新闻资讯" aria-label="展开新闻资讯" aria-expanded="false" aria-controls="news-menu"><span aria-hidden="true">⌄</span></button>
+          <button type="button" class="nav-group-toggle" data-nav-toggle data-label="新闻资讯" aria-label="展开新闻资讯" aria-expanded="false" aria-controls="news-menu"><span class="chev" aria-hidden="true"></span></button>
         </div>
         <div class="nav-submenu" id="news-menu" hidden>
           <a href="/major-earthquakes/">大震信息</a>
@@ -86,42 +113,39 @@
 </header>
 
     <main id="main" tabindex="-1">
-<div class="archive-shell" id="top"><header class="archive-header"><p class="article-category">Earthquake science</p><h1>地震科普</h1><p>认识地震与地球，阅读地学知识。</p></header><nav class="category-links" aria-label="科学传播"><a href="/lab-news/">学术交流</a><a href="/earthquake-science/" aria-current="page">地震科普</a></nav><section aria-labelledby="science-series-title">
-  <h2 id="science-series-title" class="archive-section-title">地震科普系列</h2>
-  <ul>
-    <li><a href="https://mp.weixin.qq.com/s/iGryxoQgkNoHemy87gYIHA" target="_blank" rel="noopener noreferrer">断裂带的产生</a></li>
-    <li><a href="https://mp.weixin.qq.com/s/9fn0UkVzkiXvuDGyTW6vug" target="_blank" rel="noopener noreferrer">地震大小</a></li>
-    <li><a href="https://mp.weixin.qq.com/s/zL9luio_5D25uOt3_QaDGQ" target="_blank" rel="noopener noreferrer">地震烈度</a></li>
-    <li><a href="https://mp.weixin.qq.com/s/Qm2hs3eJxnmb4yorhFRbBQ" target="_blank" rel="noopener noreferrer">防震减灾</a></li>
-    <li><a href="https://mp.weixin.qq.com/s/PASWA4AMSgSKz_IxMi7f7w" target="_blank" rel="noopener noreferrer">地震预报和预警</a></li>
-  </ul>
-</section>
-<div class="science-archive"><aside class="wechat-science" aria-labelledby="wechat-science-title">
-            <span class="wechat-label">地学与节气</span>
-            <h3 id="wechat-science-title">寒露｜清露凝寒浸峻壑，层岩秋默对秋光</h3>
-            <p class="wechat-source">Geo Camera Group · <time datetime="2026-10-08">2026-10-08</time></p>
-            <a class="text-link wechat-read-link" href="https://mp.weixin.qq.com/s/uGTO2UxO37BANpO1c26hjg" target="_blank" rel="noopener noreferrer" aria-label="阅读寒露公众号原文（新窗口打开）">阅读微信原文 <span aria-hidden="true">↗</span></a>
-            <details class="wechat-reading-options">
-              <summary>更多阅读方式</summary>
-              <div class="wechat-actions">
-                <button type="button" class="wechat-copy" data-copy-wechat="https://mp.weixin.qq.com/s/uGTO2UxO37BANpO1c26hjg" data-copy-success="文章链接已复制，请粘贴到微信聊天中打开。" data-copy-fallback="请选中下方链接复制，再粘贴到微信聊天中打开：">复制文章链接</button>
-                <button type="button" class="wechat-copy" data-copy-wechat="Geo Camera Group">复制公众号名称</button>
-              </div>
-              <p class="wechat-feedback" data-wechat-feedback role="status" aria-live="polite"></p>
-              <div class="wechat-qr-content">
-                <img src="/assets/img/wechat-cold-dew-qr.png" width="180" height="180" alt="寒露公众号文章的阅读二维码">
-                <p>用手机微信“扫一扫”打开这篇文章。<br>关注公众号请在微信中搜索 Geo Camera Group。</p>
-              </div>
-              <p class="wechat-reading-help">若微信弹窗的“前往”按钮报错，可取消弹窗尝试继续阅读，或使用扫码、复制链接的方式打开。</p>
-            </details>
-          </aside>
-<div class="science-list">
-            <details><summary>震级与烈度有什么区别？</summary><p>震级描述地震本身的大小；烈度描述某一地点受到地震影响的程度。同一次地震在不同地点的烈度可以不同。</p></details>
-            <details><summary>什么是震源与震中？</summary><p>震源是地下发生地震的起始位置，震中是震源在地表的垂直投影位置。震源深度是震源到地表的垂直距离。</p></details>
-            <details><summary>地震台记录什么？</summary><p>地震仪记录地面运动随时间的变化，形成地震波形。研究人员利用波形分析地震事件和地球内部结构。</p></details>
-          </div>
-</div></div>
-    </main>
+<div class="archive-shell" id="top"><header class="archive-header"><p class="article-category">Earthquake science</p><h1>地震科普</h1><p>认识地震与地球，阅读地学知识。</p></header><nav class="category-links" aria-label="科学传播"><a href="/lab-news/">学术交流</a><a href="/earthquake-science/" aria-current="page">地震科普</a></nav>
+<p class="mini-label">公众号 · 熊猫震话</p>
+<div class="series-grid">
+  <div class="series-card">
+    <div class="series-card-head"><strong>地震科普系列</strong><em>5 篇</em></div>
+    <div class="series-chips">
+          <a href="https://mp.weixin.qq.com/s/iGryxoQgkNoHemy87gYIHA" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true">▶</span>断裂带的产生</a>
+          <a href="https://mp.weixin.qq.com/s/9fn0UkVzkiXvuDGyTW6vug" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true">▶</span>地震大小</a>
+          <a href="https://mp.weixin.qq.com/s/zL9luio_5D25uOt3_QaDGQ" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true">▶</span>地震烈度</a>
+          <a href="https://mp.weixin.qq.com/s/Qm2hs3eJxnmb4yorhFRbBQ" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true">▶</span>防震减灾</a>
+          <a href="https://mp.weixin.qq.com/s/PASWA4AMSgSKz_IxMi7f7w" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true">▶</span>地震预报和预警</a>
+    </div>
+  </div>
+  <div class="series-card">
+    <div class="series-card-head"><strong><a href="/academic-exchange/">地震公开课系列</a></strong><em>4 篇</em></div>
+    <div class="series-chips">
+          <a href="https://mp.weixin.qq.com/s/0HDvr9kV-vTSd9pwJZKc0A" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true">▶</span>地震的科学规律</a>
+          <a href="https://mp.weixin.qq.com/s/IRb03_2ZlNaABugCJzbkGw" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true">▶</span>全球地震及启示</a>
+          <a href="https://mp.weixin.qq.com/s/4nU0X0kh0pSiBEiDvJCjkA" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true">▶</span>地震波的运用</a>
+          <a href="https://mp.weixin.qq.com/s/MlfxSficGvRUFm2-Jz7ezw" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true">▶</span>抗震救灾精神</a>
+    </div>
+  </div>
+</div>
+
+<div class="science-list science-faq">
+  <details><summary>震级与烈度有什么区别？</summary><p>震级描述地震本身的大小；烈度描述某一地点受到地震影响的程度。同一次地震在不同地点的烈度可以不同。</p></details>
+  <details><summary>什么是震源与震中？</summary><p>震源是地下发生地震的起始位置，震中是震源在地表的垂直投影位置。震源深度是震源到地表的垂直距离。</p></details>
+  <details><summary>地震台记录什么？</summary><p>地震仪记录地面运动随时间的变化，形成地震波形。研究人员利用波形分析地震事件和地球内部结构。</p></details>
+</div>
+
+<p class="science-note">以上内容在微信公众号「熊猫震话」发布，点击标题在微信中阅读；电脑上打开若提示“环境异常”，可复制链接到微信中打开。</p>
+</div>
+</main>
 <footer class="site-footer"><div class="container footer-inner"><div><strong>成都理工大学地震研究中心</strong><span>Earthquake Research Center</span></div><p>© <span data-year>2026</span> 成都理工大学地震研究中心</p><a href="#site-top">返回顶部 ↑</a></div></footer>
 
   </div>

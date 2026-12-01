@@ -34,6 +34,7 @@
 在仓库根目录执行：
 
 ```sh
+# 当前已发布页面包含线上直接更新。先将这些改动合入模板和内容源，再重新生成。
 python3 lab-site/scripts/build_site.py
 python3 lab-site/scripts/build_site.py --check
 python3 -m http.server 4321 --directory lab-site
