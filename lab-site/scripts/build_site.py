@@ -7,7 +7,7 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '20261128-navigation'
+VERSION = '20261201-wechat-qr'
 ARTICLES = json.loads((ROOT / 'content/articles.json').read_text(encoding='utf-8'))
 CATEGORIES = {
     'research-bulletin': ('科研快报', 'Research bulletin', '论文成果、研究方法与学术进展。'),
