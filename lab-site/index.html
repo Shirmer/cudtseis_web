@@ -3,19 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>地震观测与深部结构研究 · 成都理工大学地震研究中心</title>
-  <meta name="description" content="成都理工大学地震研究中心：研究方向、科研快报、团队与科研工具。">
+  <title>成都理工大学地震研究中心</title>
+  <link rel="canonical" href="https://seis.cdut.edu.cn/">
+  <meta name="description" content="成都理工大学地震研究中心，聚焦区域地震活动与深部结构研究。">
   <meta name="theme-color" content="#00549d">
-  <meta property="og:title" content="地震观测与深部结构研究">
-  <meta property="og:description" content="成都理工大学地震研究中心：研究方向、科研快报、团队与科研工具。">
+  <meta property="og:title" content="成都理工大学地震研究中心">
+  <meta property="og:description" content="成都理工大学地震研究中心，聚焦区域地震活动与深部结构研究。">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="/assets/img/field-observation.webp">
+  <meta property="og:image" content="https://seis.cdut.edu.cn/assets/img/share-cover.jpg">
+  <meta property="og:url" content="https://seis.cdut.edu.cn/">
+  <meta property="og:site_name" content="成都理工大学地震研究中心">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://seis.cdut.edu.cn/assets/img/share-cover.jpg">
   <link rel="icon" type="image/png" href="/assets/img/seislab-favicon.png">
   <link rel="stylesheet" href="/assets/css/site.css?v=20261201-merge">
   <link rel="stylesheet" href="/assets/css/home.css?v=20261201-merge">
   <link rel="stylesheet" href="/assets/css/sections.css?v=20261201-merge">
-  <link rel="stylesheet" href="/assets/css/navigation.css?v=20261201-merge">
-  <script src="/assets/js/site.js?v=20261201-merge" defer></script>
+  <link rel="stylesheet" href="/assets/css/navigation.css?v=20261204-brand2">
+  <script src="/assets/js/site.js?v=20261204-search3" defer></script>
   <style>
     /* 首页地震科普栏：系列卡片 + 问答卡片 */
     .science-series-mini{margin:14px 0 0}
@@ -107,7 +112,7 @@
     .lab-section .section-heading{margin-bottom:26px}
     .lab-card{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:center;padding:26px;border:1px solid #e0e8f1;border-radius:8px;background:#fafcfe;transition:border-color .25s,box-shadow .25s}
     .lab-card:hover{border-color:#bcd5ea;box-shadow:0 14px 30px #1239561a}
-    .lab-card-kicker{display:block;font-size:12.5px;color:#5b7f9e;margin-bottom:10px}
+    .lab-card-kicker{display:block;font-size:12.5px;font-weight:600;color:#3f6685;margin-bottom:10px}
     .lab-card-copy strong{display:block;font-size:22px;line-height:1.55;font-weight:600;color:#1b4f7d;margin-bottom:12px}
     .lab-card:hover strong{color:#00549d}
     .lab-card-desc{display:block;font-size:14px;line-height:1.9;color:#526579;margin-bottom:14px}
@@ -142,6 +147,7 @@
     #about .lab-facts dd{color:#1b4f7d;font-weight:500}
 
     /* 地震台 */
+    #station.station-section{padding-top:58px}
     #station .station-grid{gap:56px;align-items:start}
     #station .prose h3{font-size:19px;color:#1b4f7d;margin-bottom:12px}
     #station .station-links{border:1px solid #e3ecf4;border-radius:10px;overflow:hidden;background:#fff}
@@ -203,7 +209,69 @@
     @media(max-width:900px){
       #research-bulletin .section-heading h2,#lab-news .section-heading h2,#major-earthquakes .section-heading h2,#earthquake-science .section-heading h2{font-size:22px}
     }
+    /* 地震台：二维码入口卡片 */
+    .station-site{display:flex;flex-wrap:wrap;align-items:center;align-content:center;gap:18px;padding:26px;border:1px solid #e3ecf4;border-radius:12px;background:#f7fafd;align-self:stretch}
+    .station-site-qr{width:104px;height:104px;flex:none;border:1px solid #e6eef5;border-radius:6px;background:#fff}
+    .station-site-copy{flex:1 1 190px;min-width:0}
+    .station-site-copy strong{display:block;font-size:16px;font-weight:600;color:#1b4f7d;margin-bottom:6px}
+    .station-site-copy p{font-size:12.5px;line-height:1.85;color:#5d7488}
+    #station .station-grid{gap:56px;align-items:start}
+    .station-site-link{flex:0 0 100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border:1px solid #c9dbec;border-radius:999px;background:#fff;color:#00549d;font-size:13px;transition:background .25s,color .25s,border-color .25s}
+    .station-site-link:hover{background:#00549d;border-color:#00549d;color:#fff}
+    @media(max-width:760px){
+      .station-site{padding:20px}
+      .station-site-qr{width:88px;height:88px}
+    }
+    /* 相关链接 */
+    .links-section{padding:6px 0 52px}
+    .links-section .section-heading{margin-bottom:26px}
+    .links-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 16px}
+    .links-grid a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 8px;border-radius:10px;text-align:center;color:#4f6f8a;font-size:13px;line-height:1.7;transition:color .2s,background .2s}
+    .links-grid a:hover{color:#00549d;background:#f4f8fc}
+    .links-grid svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+    @media(max-width:760px){
+      .links-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+      .links-grid svg{width:30px;height:30px}
+    }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://seis.cdut.edu.cn/#organization",
+      "name": "成都理工大学地震研究中心",
+      "alternateName": "Earthquake Research Center, Chengdu University of Technology",
+      "url": "https://seis.cdut.edu.cn/",
+      "logo": "https://seis.cdut.edu.cn/assets/img/seislab-mark.png",
+      "image": "https://seis.cdut.edu.cn/assets/img/share-cover.jpg",
+      "description": "成都理工大学地震研究中心，聚焦区域地震活动与深部结构研究。",
+      "parentOrganization": {
+        "@type": "CollegeOrUniversity",
+        "name": "成都理工大学",
+        "url": "https://www.cdut.edu.cn/"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "成华区二仙桥东三路1号",
+        "addressLocality": "成都市",
+        "addressRegion": "四川省",
+        "addressCountry": "CN"
+      },
+      "sameAs": ["https://cog.cdut.edu.cn/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://seis.cdut.edu.cn/#website",
+      "url": "https://seis.cdut.edu.cn/",
+      "name": "成都理工大学地震研究中心",
+      "inLanguage": "zh-CN",
+      "publisher": { "@id": "https://seis.cdut.edu.cn/#organization" }
+    }
+  ]
+}
+  </script>
 </head>
 <body data-page="home" data-nav-section="top" data-category="">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -218,7 +286,7 @@
       <img src="/assets/img/panda-wechat-qr.png" width="84" height="84" alt="熊猫震话微信公众号二维码">
       <figcaption>微信扫码关注「熊猫震话」</figcaption>
     </figure>
-    <div class="header-utility"><span>成都理工大学 · 地球物理学院</span><a href="/#contact" data-section="contact">联系与交流 <span aria-hidden="true">↗</span></a></div>
+    <div class="header-utility"><a href="/#contact" data-section="contact">联系与交流 <span aria-hidden="true">↗</span></a><div class="site-search" data-search><form class="site-search-form" role="search" data-search-form><input type="search" name="q" placeholder="请输入搜索内容" aria-label="站内搜索" autocomplete="off" data-search-input><button type="submit" class="site-search-submit" aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button></form><div class="site-search-results" role="listbox" aria-label="搜索结果" data-search-results hidden></div></div></div>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航" data-menu><span></span><span></span><span></span></button>
   </div>
   <div class="primary-nav-bar">
@@ -232,9 +300,8 @@
         </div>
         <div class="nav-submenu" id="research-menu" hidden>
           <a href="/#research">研究方向</a>
-          <a href="/#team">研究团队</a>
+          <a href="/team/">研究团队</a>
           <a href="/research-bulletin/">科研快报</a>
-          <a href="/academic-exchange/">地震公开课</a>
           <a href="/terra.html">Terra 工作台</a>
         </div>
       </div>
@@ -266,7 +333,9 @@
         <div class="nav-submenu" id="news-menu" hidden>
           <a href="/major-earthquakes/">大震信息</a>
           <a href="/catalog.html">地震目录</a>
-          <a href="https://earthquake.usgs.gov/">USGS地震</a>
+          <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener noreferrer">USGS地震</a>
+          <a href="https://www.activefault-datacenter.cn/" target="_blank" rel="noopener noreferrer">中国活断层</a>
+          <a href="https://data.earthquake.cn/index.html" target="_blank" rel="noopener noreferrer">国家地震科学数据中心</a>
         </div>
       </div>
     </nav>
@@ -342,7 +411,7 @@
           </span>
           <img src="/assets/img/news/lab-news-2026-lunar-cover.webp" alt="地球物理学论坛第 10 期海报" width="1600" height="681" loading="lazy" decoding="async">
         </a>
-        <a class="text-link column-more" href="/lab-news/">查看学术交流 <span aria-hidden="true">→</span></a>
+        <a class="text-link column-more" href="/lab-news/">全部学术交流 <span aria-hidden="true">→</span></a>
       </section>
 
       <div class="news-panels container">
@@ -373,7 +442,7 @@
               </div>
             </div>
             <div class="series-card">
-              <div class="series-card-head"><a href="/academic-exchange/">地震公开课系列</a><span>4 篇</span></div>
+              <div class="series-card-head"><a href="/earthquake-science/">地震公开课系列</a><span>4 篇</span></div>
               <div class="series-chips">
                 <a href="https://mp.weixin.qq.com/s/0HDvr9kV-vTSd9pwJZKc0A" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true">▶</span>地震的科学规律</a>
                 <a href="https://mp.weixin.qq.com/s/IRb03_2ZlNaABugCJzbkGw" target="_blank" rel="noopener noreferrer"><span class="mark" aria-hidden="true">▶</span>全球地震及启示</a>
@@ -403,11 +472,17 @@
       <section id="station" class="station-section container section" aria-labelledby="station-title" data-nav-section="about">
         <div class="section-heading"><h2 id="station-title">成都理工大学地震台</h2><span>Seismic station</span></div>
         <div class="station-grid">
-          <div class="prose"><h3>地震观测与资料研究</h3><p>地震台连接地面运动观测与地震学研究。从观测记录、波形资料到地震事件，连接地震数据浏览、波形分析与基础知识学习。</p><p>通过观测资料认识地震波传播，结合事件信息开展分析，并服务于地震学知识的学习与交流。</p></div>
-          <div class="station-links">
-            <a href="/catalog.html"><span><strong>地震事件目录</strong><small>浏览事件与检索条件</small></span><span aria-hidden="true">↗</span></a>
-            <a href="/terra.html#waveform"><span><strong>波形查看工具</strong><small>进入 Terra 波形工作区</small></span><span aria-hidden="true">↗</span></a>
-            <a href="#earthquake-science"><span><strong>了解地震观测</strong><small>阅读地震基础知识</small></span><span aria-hidden="true">→</span></a>
+          <div class="prose">
+            <p>成都理工大学地震台始建于 2015 年，由成都理工大学地震研究中心牵头建设。该地震台主要服务于地球物理学院地球物理学国家级一流本科专业、《地震学》国家级一流本科课程和《汶川地震虚拟仿真实验》省级一流本科课程建设，同时为成都市科普基地建设及防震减灾科学传播提供重要支撑。</p>
+            <p>通过观测资料认识地震波传播，结合事件信息开展分析，并服务于地震学知识的学习与交流。</p>
+          </div>
+          <div class="station-site">
+            <img class="station-site-qr" src="/assets/img/station-site-qr.png" alt="成都理工大学地震台网站二维码" width="96" height="96">
+            <div class="station-site-copy">
+              <strong>成都理工大学地震台网站</strong>
+              <p>实时观测波形、震级互动挑战、台站介绍与地震科普视频，手机扫码或点击访问。</p>
+            </div>
+            <a class="station-site-link" href="http://42.193.179.97:8080/" target="_blank" rel="noopener noreferrer">打开地震台网站 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </section>
@@ -447,9 +522,25 @@
         </div>
       </section>
 
+      <section class="links-section" aria-labelledby="links-title">
+        <div class="container">
+          <div class="section-heading"><h2 id="links-title">相关链接</h2><span>Related links</span></div>
+          <div class="links-grid">
+          <a href="https://www.cdut.edu.cn/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M4 20h16"/></svg><span>成都理工大学</span></a>
+          <a href="https://cog.cdut.edu.cn/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c0 2 3 3 6 3s6-1 6-3v-5"/></svg><span>成都理工大学地球物理学院</span></a>
+          <a href="https://www.nsfc.gov.cn/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M9 8l3 4 3-4"/><path d="M12 12v6"/><path d="M9.5 14h5M9.5 16.5h5"/></svg><span>国家自然科学基金委员会</span></a>
+          <a href="https://www.cea.gov.cn/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l2-6 4 12 3-8 2 2h5"/></svg><span>中国地震局</span></a>
+          <a href="https://www.cenc.ac.cn/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 12l2-3 2 5 2-3h3"/><path d="M8 20h8"/></svg><span>中国地震台网中心</span></a>
+          <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>USGS 地震</span></a>
+          <a href="https://www.cgs.org.cn/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="17" cy="8" r="2.4"/><path d="M15 14c2.5 0 5 1.6 5 4"/></svg><span>中国地球物理学会</span></a>
+          <a href="https://www.scdzj.gov.cn/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>四川省地震局</span></a>
+          </div>
+        </div>
+      </section>
+
     </main>
-<footer class="site-footer"><div class="container footer-inner"><div><strong>成都理工大学地震研究中心</strong><span>Earthquake Research Center</span></div><p>© <span data-year>2026</span> 成都理工大学地震研究中心</p><a href="#site-top">返回顶部 ↑</a></div></footer>
+<footer class="site-footer"><div class="container footer-inner"><div><strong>成都理工大学地震研究中心</strong><span>Earthquake Research Center</span></div><p>© <span data-year>2026</span> 成都理工大学地震研究中心 <span data-homepage-views hidden></span></p><a href="#site-top">返回顶部 ↑</a></div></footer>
 
   </div>
-</body>
+<script src="/assets/js/homepage-views.js" defer></script></body>
 </html>

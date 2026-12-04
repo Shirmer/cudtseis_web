@@ -9,13 +9,80 @@
   <meta property="og:title" content="人才培养">
   <meta property="og:description" content="《地震学》一流课程与虚拟仿真实验。">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="/assets/img/field-observation.webp">
+  <meta property="og:image" content="https://seis.cdut.edu.cn/assets/img/share-cover.jpg">
+  <meta property="og:url" content="https://seis.cdut.edu.cn/education/">
+  <meta property="og:site_name" content="成都理工大学地震研究中心">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://seis.cdut.edu.cn/assets/img/share-cover.jpg">
   <link rel="icon" type="image/png" href="/assets/img/seislab-favicon.png">
   <link rel="stylesheet" href="/assets/css/site.css?v=20261201-merge">
   <link rel="stylesheet" href="/assets/css/news.css?v=20261128-navigation">
   <link rel="stylesheet" href="/assets/css/sections.css?v=20261201-merge">
-  <link rel="stylesheet" href="/assets/css/navigation.css?v=20261201-merge">
-  <script src="/assets/js/site.js?v=20261201-merge" defer></script>
+  <link rel="stylesheet" href="/assets/css/navigation.css?v=20261204-brand2">
+  <script src="/assets/js/site.js?v=20261204-search3" defer></script>
+  <style>
+    /* 入口卡片悬停：深蓝 */
+    .hub-card:hover{background:#0b5ea8;border-color:#0b5ea8;box-shadow:0 12px 26px #0b5ea83d;transform:translateY(-2px)}
+    .hub-card:hover strong,.hub-card:hover small,.hub-card:hover em{color:#fff}
+    /* 页头：标题 + 短蓝线 + 右侧面包屑 */
+    .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid #e8eef4;margin-bottom:14px}
+    .page-head-main{min-width:0}
+    .page-head h1{position:relative;margin:0 0 12px;padding-bottom:13px;font-size:27px;font-weight:600;color:#12395c;letter-spacing:.3px;line-height:1.3}
+    .page-head h1::after{content:"";position:absolute;left:0;bottom:0;width:36px;height:3px;background:#0b5ea8;border-radius:2px}
+    .page-head p{margin:0;font-size:13.5px;line-height:1.85;color:#6b8296;max-width:660px}
+    .page-head .crumbs{margin:0 0 4px}
+    .archive-header{display:none!important}
+    /* 列表：左图右文，加大留白 */
+    .archive-list{margin-top:0}
+    .archive-entry{grid-template-columns:220px minmax(0,1fr);gap:36px;padding:30px 22px;margin-inline:-22px;align-items:center;border-radius:8px;transition:background .25s}
+    .archive-entry:first-child{padding-top:8px}
+    .archive-entry:hover{background:#0b5ea8}
+    .archive-entry:hover h2,.archive-entry:hover h2 a{color:#fff}
+    .archive-entry:hover p{color:#e6f0fa}
+    .archive-entry:hover .archive-meta,.archive-entry:hover .archive-meta time,.archive-entry:hover .archive-meta span{color:#c6dcef}
+    .archive-entry:hover .text-link{color:#fff}
+    .archive-entry>img{grid-column:1;grid-row:1;width:220px;height:150px;object-fit:contain;padding:8px;background:#f7fafc;border:1px solid #e8eef4;border-radius:6px}
+    .archive-entry-copy{grid-column:2;grid-row:1}
+    .archive-entry h2{font-size:21px;margin:8px 0 10px}
+    .archive-entry p{font-size:14.5px;line-height:1.95;max-width:none}
+    @media(max-width:900px){
+      .archive-entry{grid-template-columns:150px minmax(0,1fr);gap:20px}
+      .archive-entry>img{width:150px;height:110px}
+    }
+    @media(max-width:760px){
+      .archive-entry{grid-template-columns:1fr}
+      .archive-entry>img{grid-column:1;grid-row:auto;width:100%;height:180px}
+    }
+    /* 栏目页：左侧导航 + 右侧内容 */
+    .section-page{display:grid;grid-template-columns:262px minmax(0,1fr);gap:50px;width:min(1180px,calc(100% - 80px));margin-inline:auto;padding:34px 0 64px;align-items:start}
+    .section-page .archive-shell{width:auto;max-width:none;margin:0;padding:0}
+    .page-side{position:sticky;top:158px;align-self:start}
+    .page-side-title{margin:0;padding:20px 24px;background:#0b5ea8;color:#fff;font-size:20px;font-weight:600;border-radius:6px 6px 0 0;letter-spacing:.5px}
+    .page-side-nav{display:flex;flex-direction:column;border:1px solid #e3ecf4;border-top:0;border-radius:0 0 6px 6px;overflow:hidden;background:#fff}
+    .page-side-nav a{display:block;padding:18px 24px;font-size:15.5px;color:#315b80;border-bottom:1px solid #eef3f8;transition:background .2s,color .2s}
+    .page-side-nav a:last-child{border-bottom:0}
+    .page-side-nav a:hover{background:#f4f9fe;color:#00549d}
+    .page-side-nav a[aria-current="page"]{background:#eaf3fb;color:#00549d;font-weight:600;box-shadow:inset 3px 0 0 #0b5ea8}
+    .page-main{min-width:0}
+    .crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;font-size:12px;color:#8ba0b2}
+    .crumbs a{color:#5b7f9e}
+    .crumbs a:hover{color:#00549d;text-decoration:underline;text-underline-offset:3px}
+    .hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+    .hub-card{display:flex;flex-direction:column;gap:8px;padding:26px;border:1px solid #e3ecf4;border-radius:12px;background:#fff;transition:border-color .25s,box-shadow .25s,transform .25s}
+    .hub-card:hover{border-color:#c3dcef;box-shadow:0 12px 26px #12395612;transform:translateY(-2px)}
+    .hub-card strong{font-size:18px;color:#1b4f7d;font-weight:600}
+    .hub-card small{font-size:13px;color:#5d7488;line-height:1.85}
+    .hub-card em{font-style:normal;font-size:12px;color:#00549d}
+    @media(max-width:900px){
+      .section-page{grid-template-columns:1fr;gap:22px;width:calc(100% - 40px);padding:24px 0 48px}
+      .page-side{position:static}
+      .page-side-title{display:none}
+      .page-side-nav{flex-direction:row;flex-wrap:wrap;border-top:1px solid #e3ecf4;border-radius:6px}
+      .page-side-nav a{border-bottom:0;padding:12px 14px;font-size:13px}
+      .page-side-nav a[aria-current="page"]{box-shadow:inset 0 -2px 0 #0b5ea8}
+      .hub-grid{grid-template-columns:1fr}
+    }
+  </style>
 </head>
 <body data-page="section" data-nav-section="education" data-category="">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -30,7 +97,7 @@
       <img src="/assets/img/panda-wechat-qr.png" width="84" height="84" alt="熊猫震话微信公众号二维码">
       <figcaption>微信扫码关注「熊猫震话」</figcaption>
     </figure>
-    <div class="header-utility"><span>成都理工大学 · 地球物理学院</span><a href="/#contact" data-section="contact">联系与交流 <span aria-hidden="true">↗</span></a></div>
+    <div class="header-utility"><a href="/#contact" data-section="contact">联系与交流 <span aria-hidden="true">↗</span></a><div class="site-search" data-search><form class="site-search-form" role="search" data-search-form><input type="search" name="q" placeholder="请输入搜索内容" aria-label="站内搜索" autocomplete="off" data-search-input><button type="submit" class="site-search-submit" aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button></form><div class="site-search-results" role="listbox" aria-label="搜索结果" data-search-results hidden></div></div></div>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航" data-menu><span></span><span></span><span></span></button>
   </div>
   <div class="primary-nav-bar">
@@ -44,9 +111,8 @@
         </div>
         <div class="nav-submenu" id="research-menu" hidden>
           <a href="/#research">研究方向</a>
-          <a href="/#team">研究团队</a>
+          <a href="/team/">研究团队</a>
           <a href="/research-bulletin/">科研快报</a>
-          <a href="/academic-exchange/">地震公开课</a>
           <a href="/terra.html">Terra 工作台</a>
         </div>
       </div>
@@ -78,7 +144,9 @@
         <div class="nav-submenu" id="news-menu" hidden>
           <a href="/major-earthquakes/">大震信息</a>
           <a href="/catalog.html">地震目录</a>
-          <a href="https://earthquake.usgs.gov/">USGS地震</a>
+          <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener noreferrer">USGS地震</a>
+          <a href="https://www.activefault-datacenter.cn/" target="_blank" rel="noopener noreferrer">中国活断层</a>
+          <a href="https://data.earthquake.cn/index.html" target="_blank" rel="noopener noreferrer">国家地震科学数据中心</a>
         </div>
       </div>
     </nav>
@@ -86,13 +154,32 @@
 </header>
 
     <main id="main" tabindex="-1">
-<div class="archive-shell" id="top"><header class="archive-header"><h1>人才培养</h1><p>《地震学》一流课程与虚拟仿真实验。</p></header><section aria-labelledby="education-title">
+<div class="section-page">
+  <aside class="page-side">
+    <h2 class="page-side-title">人才培养</h2>
+    <nav class="page-side-nav" aria-label="人才培养栏目">
+      <a href="https://mooc2-ans.chaoxing.com/mooc2-ans/mycourse/tch?courseid=81984413">一流课程</a>
+      <a href="https://www.ilab-x.com/details/page?id=5788">虚拟仿真实验</a>
+    </nav>
+  </aside>
+  <div class="page-main">
+
+    <div class="archive-shell" id="top"><div class="page-head">
+  <div class="page-head-main">
+    <h1>人才培养</h1>
+    <p>《地震学》一流课程与虚拟仿真实验。</p>
+  </div>
+  <nav class="crumbs" aria-label="当前位置"><a href="/">首页</a><span aria-hidden="true">/</span><span>人才培养</span></nav>
+</div>
+<section aria-labelledby="education-title">
   <h2 id="education-title" class="archive-section-title">教学资源</h2>
   <ul>
     <li><a href="https://mooc2-ans.chaoxing.com/mooc2-ans/mycourse/tch?courseid=81984413&amp;clazzid=151864748&amp;cpi=8881610&amp;enc=3dd4e545d3e6f9f4af30ec97f157b3d9&amp;t=1795328835561&amp;pageHeader=-1&amp;v=2&amp;hideHead=0&amp;perspectiveType=" target="_blank" rel="noopener noreferrer">一流课程</a></li>
     <li><a href="https://www.ilab-x.com/details/page?id=5788&amp;isView=true" target="_blank" rel="noopener noreferrer">虚拟仿真实验</a></li>
   </ul>
 </section>
+</div>
+  </div>
 </div>
     </main>
 <footer class="site-footer"><div class="container footer-inner"><div><strong>成都理工大学地震研究中心</strong><span>Earthquake Research Center</span></div><p>© <span data-year>2026</span> 成都理工大学地震研究中心</p><a href="#site-top">返回顶部 ↑</a></div></footer>

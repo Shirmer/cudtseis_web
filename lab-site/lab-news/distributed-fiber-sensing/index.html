@@ -9,13 +9,17 @@
   <meta property="og:title" content="地球物理学论坛（2026 年秋·第 7 期·总第 206 期）：分布式光纤传感技术及应用">
   <meta property="og:description" content="中国科学技术大学王宝善教授作客地球物理学论坛，介绍分布式光纤传感的基本原理、设备研发进展及其在地震监测等领域的应用。">
   <meta property="og:type" content="article">
-  <meta property="og:image" content="/assets/img/news/lab-news-2026-fiber-sensing-cover.webp">
+  <meta property="og:image" content="https://seis.cdut.edu.cn/assets/img/share-cover.jpg">
+  <meta property="og:url" content="https://seis.cdut.edu.cn/lab-news/distributed-fiber-sensing/">
+  <meta property="og:site_name" content="成都理工大学地震研究中心">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://seis.cdut.edu.cn/assets/img/share-cover.jpg">
   <link rel="icon" type="image/png" href="/assets/img/seislab-favicon.png">
   <link rel="stylesheet" href="/assets/css/site.css?v=20261201-merge">
   <link rel="stylesheet" href="/assets/css/news.css?v=20261128-navigation">
   <link rel="stylesheet" href="/assets/css/sections.css?v=20261201-merge">
-  <link rel="stylesheet" href="/assets/css/navigation.css?v=20261201-merge">
-  <script src="/assets/js/site.js?v=20261201-merge" defer></script>
+  <link rel="stylesheet" href="/assets/css/navigation.css?v=20261204-brand2">
+  <script src="/assets/js/site.js?v=20261204-search3" defer></script>
   <style>
     /* 本页专用：编号列表、报告安排、证件照的统一缩进与对齐 */
     .article-body>ol.points{margin:0 0 18px;padding-left:2em;font-size:16px;line-height:2.05;color:#35465a;text-align:justify}
@@ -45,6 +49,35 @@
     .about-qr figcaption{margin-top:10px;font-size:12px;line-height:1.9;color:#63758a}
     @media(max-width:600px){.about-qr{gap:32px}.about-qr img{width:130px;height:130px}}
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "分布式光纤传感技术及应用",
+      "description": "中国科学技术大学王宝善教授作客地球物理学论坛，介绍分布式光纤传感的基本原理、设备研发进展及其在地震监测等领域的应用。",
+      "image": "https://seis.cdut.edu.cn/assets/img/news/lab-news-2026-fiber-sensing-cover.webp",
+      "datePublished": "2026-11-06",
+      "url": "https://seis.cdut.edu.cn/lab-news/distributed-fiber-sensing/",
+      "inLanguage": "zh-CN",
+      "publisher": {
+        "@type": "Organization",
+        "name": "成都理工大学地震研究中心",
+        "logo": { "@type": "ImageObject", "url": "https://seis.cdut.edu.cn/assets/img/seislab-mark.png" }
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://seis.cdut.edu.cn/" },
+        { "@type": "ListItem", "position": 2, "name": "学术交流", "item": "https://seis.cdut.edu.cn/lab-news/" },
+        { "@type": "ListItem", "position": 3, "name": "分布式光纤传感技术及应用", "item": "https://seis.cdut.edu.cn/lab-news/distributed-fiber-sensing/" }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body data-page="section" data-nav-section="science" data-category="lab-news">
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -59,7 +92,7 @@
       <img src="/assets/img/panda-wechat-qr.png" width="84" height="84" alt="熊猫震话微信公众号二维码">
       <figcaption>微信扫码关注「熊猫震话」</figcaption>
     </figure>
-    <div class="header-utility"><span>成都理工大学 · 地球物理学院</span><a href="/#contact" data-section="contact">联系与交流 <span aria-hidden="true">↗</span></a></div>
+    <div class="header-utility"><a href="/#contact" data-section="contact">联系与交流 <span aria-hidden="true">↗</span></a><div class="site-search" data-search><form class="site-search-form" role="search" data-search-form><input type="search" name="q" placeholder="请输入搜索内容" aria-label="站内搜索" autocomplete="off" data-search-input><button type="submit" class="site-search-submit" aria-label="搜索"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></button></form><div class="site-search-results" role="listbox" aria-label="搜索结果" data-search-results hidden></div></div></div>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航" data-menu><span></span><span></span><span></span></button>
   </div>
   <div class="primary-nav-bar">
@@ -73,9 +106,8 @@
         </div>
         <div class="nav-submenu" id="research-menu" hidden>
           <a href="/#research">研究方向</a>
-          <a href="/#team">研究团队</a>
+          <a href="/team/">研究团队</a>
           <a href="/research-bulletin/">科研快报</a>
-          <a href="/academic-exchange/">地震公开课</a>
           <a href="/terra.html">Terra 工作台</a>
         </div>
       </div>
@@ -107,7 +139,9 @@
         <div class="nav-submenu" id="news-menu" hidden>
           <a href="/major-earthquakes/">大震信息</a>
           <a href="/catalog.html">地震目录</a>
-          <a href="https://earthquake.usgs.gov/">USGS地震</a>
+          <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener noreferrer">USGS地震</a>
+          <a href="https://www.activefault-datacenter.cn/" target="_blank" rel="noopener noreferrer">中国活断层</a>
+          <a href="https://data.earthquake.cn/index.html" target="_blank" rel="noopener noreferrer">国家地震科学数据中心</a>
         </div>
       </div>
     </nav>
